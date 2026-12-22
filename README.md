@@ -5,6 +5,10 @@
 
 **Check Einstein's theory yourself, with real satellite clocks.**
 
+**[See it in 3D](https://vinay25112001.github.io/galileo-redshift/)**: follow the two satellites, compare time on other worlds, then fly a ship towards a black hole.
+
+[![A black hole with a small ship nearby, from the 3D site](site/preview.jpg)](https://vinay25112001.github.io/galileo-redshift/)
+
 Clocks run at different rates depending on gravity and speed. In 2014, a launch fault left two Galileo navigation satellites, E14 and E18, in oval orbits. As they fall towards Earth and climb away again, relativity says their clocks should slow down and speed up by about 766 billionths of a second. This project downloads the real clock data and checks.
 
 ![Clock readings on top of the prediction, with the difference below](results/clock_swing.png)

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time runs slower near Earth: watch two real satellite clocks</title>
+<meta name="description" content="A 3D look at two satellites in the wrong orbit, whose clocks slow down near Earth and speed up far away, just as Einstein predicted.">
+<link rel="canonical" href="https://vinay25112001.github.io/galileo-redshift/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://vinay25112001.github.io/galileo-redshift/">
+<meta property="og:title" content="Time runs slower near Earth"><meta property="og:description" content="See where time runs slower, from two real satellites to the edge of a black hole. Then fly there yourself, in 3D.">
+<meta property="og:image" content="https://vinay25112001.github.io/galileo-redshift/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A black hole with a glowing ring of gas and a small ship nearby">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><ellipse cx='16' cy='16' rx='14' ry='9' fill='none' stroke='%23257de0' stroke-width='2.5' transform='rotate(-25 16 16)'/><circle cx='13' cy='17' r='4' fill='%23257de0'/><circle cx='28' cy='10' r='3' fill='%23f47230'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <span>Galileo redshift</span>
+  <nav><a href="#places">Places</a><a href="#machine">Time machine</a><a href="#how-much">The puzzle</a><a href="#result">Result</a><a href="#run">Run it</a><a href="https://github.com/Vinay25112001/galileo-redshift">GitHub</a></nav>
+</header>
+
+<main>
+<div id="story">
+  <div class="stage">
+    <canvas id="scene" role="img" aria-label="3D view of Earth with two satellites in oval orbits. Each carries a clock that runs slower near Earth and faster far away."></canvas>
+    <button id="pause">Pause</button>
+  </div>
+  <div class="steps">
+    <section class="step"><div class="card">
+      <h1>Time runs slower near Earth</h1>
+      <p>Einstein worked that out more than a century ago. Two satellites carrying very good clocks let you watch it happen.</p>
+      <div class="ask"><p id="ask" aria-live="polite">It's happening to you too. Which part of you ages faster?</p>
+        <p class="picks"><button data-pick="head">My head</button> <button data-pick="feet">My feet</button></p></div>
+      <p class="hint">Scroll to follow the satellites. Drag to look around.</p>
+    </div></section>
+    <section class="step"><div class="card">
+      <h2>They ended up in the wrong orbit</h2>
+      <p>In 2014 a rocket fault left two Galileo navigation satellites, E14 and E18, in oval orbits. Instead of keeping one height, they swoop down towards Earth and climb away again, about twice a day.</p>
+    </div></section>
+    <section class="step"><div class="card">
+      <h2>Down low the clock slows. Up high it speeds up.</h2>
+      <p>Near Earth, gravity is stronger and the satellite flies faster. Both slow its clock.</p>
+      <div class="ride"><div class="scale"><i id="ride-mark"></i></div><div class="ends"><span>Slower</span><span>Faster</span></div><p id="ride"></p></div>
+      <p class="hint">The clock hands exaggerate it. A nanosecond is a billionth of a second.</p>
+    </div></section>
+    <section class="step"><div class="card">
+      <h2>The real clock does what Einstein said</h2>
+      <p>The white line is his prediction of how far the clock gets ahead or behind. The blue beads are real readings, from the European Space Agency's data.</p>
+      <p>They sit on the line. Over a year, both satellites match him to a few parts in 100,000.</p>
+    </div></section>
+    <section class="step"><div class="card">
+      <h2>One clock hides a tiny error that follows the Sun</h2>
+      <p>The orange ring is E18's leftover error, stretched enormously so you can see it. Its bulge stays on the side away from the Sun, all the way through the year.</p>
+      <p class="date" id="year-date"></p>
+      <p class="hint">A flaw in Einstein's theory wouldn't care where the Sun is.</p>
+    </div></section>
+    <section class="step"><div class="card">
+      <h2>Einstein holds up. E18 is still a puzzle.</h2>
+      <p>Is sunlight nudging the satellite, or warming its clock? That's the next thing to find out.</p>
+      <p class="go"><a class="primary" href="#places">See where time runs differently</a> <a href="#how-much">See the evidence</a></p>
+    </div></section>
+  </div>
+</div>
+
+<div id="places">
+  <div class="inner">
+    <div class="about">
+      <h2>How fast does time run elsewhere?</h2>
+      <p>Pick a place. If you lived there for a year of home time, how much would your age drift?</p>
+      <div class="chips" id="place-list" role="group" aria-label="Places"></div>
+      <div class="fact" aria-live="polite"><p class="num" id="place-dt"></p><p class="way" id="place-way"></p><p id="place-why"></p>
+      <p id="place-next" hidden><a href="#machine">There's one place more extreme: a black hole</a></p></div>
+    </div>
+    <div class="view"><canvas id="well" role="img" aria-label="A grid sagging under a planet or star. Stronger gravity makes a deeper dip."></canvas><div class="tag" id="you-tag"><b>You</b></div>
+      <p class="hint">The deeper the dip, the slower time runs. Dips are squeezed to fit: the last is really hundreds of millions of times deeper than Earth's. Sizes aren't to scale.</p></div>
+  </div>
+  <div class="live"><p>Since you opened this page, clocks on Galileo satellites have pulled ahead of yours by <strong><span id="live-ns">0.0</span> nanoseconds</strong>.</p>
+    <p>Light covers <strong><span id="live-m">0.0</span> metres</strong> in that time. Satellite navigation works by timing light, so it has to correct for Einstein.</p></div>
+</div>
+
+<div id="machine">
+  <canvas id="hole" role="img" aria-label="A black hole with a glowing ring of gas, its light bent around it, and a small ship hovering nearby."></canvas>
+  <div class="tag" id="ship-tag"></div>
+  <svg id="leads" aria-hidden="true"></svg>
+  <div class="pin" data-n="1">The far side of the gas disc. Its light bends up and over the hole.</div>
+  <div class="pin" data-n="2">The black part. Light that gets this close never comes back out.</div>
+  <div class="pin" data-n="3">Brighter, because this gas is racing towards you at a good part of light speed.</div>
+  <div class="pin" data-n="4">The disc's underside, bent into view from below.</div>
+  <button id="explain" aria-pressed="true">What am I looking at?</button>
+  <div class="panel">
+    <h2>Now use it as a time machine</h2>
+    <p>Earth slows your time by 22 thousandths of a second a year. A black hole can slow it by years. Leave your twin at home and go closer.</p>
+    <ol class="key"><li>The far side of the gas disc, bent up over the hole.</li><li>Light that gets this close never comes back out.</li><li>Brighter: this gas is racing towards you.</li><li>The disc's underside, bent into view.</li></ol>
+    <div class="dials">
+      <div><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46" class="dial"/><g class="marks"><path d="M0-40V-31" transform="rotate(0)"/><path d="M0-40V-35" transform="rotate(30)"/><path d="M0-40V-35" transform="rotate(60)"/><path d="M0-40V-31" transform="rotate(90)"/><path d="M0-40V-35" transform="rotate(120)"/><path d="M0-40V-35" transform="rotate(150)"/><path d="M0-40V-31" transform="rotate(180)"/><path d="M0-40V-35" transform="rotate(210)"/><path d="M0-40V-35" transform="rotate(240)"/><path d="M0-40V-31" transform="rotate(270)"/><path d="M0-40V-35" transform="rotate(300)"/><path d="M0-40V-35" transform="rotate(330)"/></g><g id="mine-hand"><path class="hand" d="M0 8V-34"/></g><circle r="4" class="hub"/></svg><span>You</span><b id="mine-time"></b><span>Age <b id="you-age"></b></span></div>
+      <div><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46" class="dial"/><g class="marks"><path d="M0-40V-31" transform="rotate(0)"/><path d="M0-40V-35" transform="rotate(30)"/><path d="M0-40V-35" transform="rotate(60)"/><path d="M0-40V-31" transform="rotate(90)"/><path d="M0-40V-35" transform="rotate(120)"/><path d="M0-40V-35" transform="rotate(150)"/><path d="M0-40V-31" transform="rotate(180)"/><path d="M0-40V-35" transform="rotate(210)"/><path d="M0-40V-35" transform="rotate(240)"/><path d="M0-40V-31" transform="rotate(270)"/><path d="M0-40V-35" transform="rotate(300)"/><path d="M0-40V-35" transform="rotate(330)"/></g><circle r="34" id="home-blur" class="blur"/><g id="home-hand"><path class="hand" d="M0 8V-34"/></g><circle r="4" class="hub"/></svg><span>Your twin at home</span><b id="home-time"></b><span>Age <b id="twin-age"></b></span></div>
+    </div>
+    <p id="trip-more" aria-live="polite"></p>
+    <label class="depth"><span class="ends"><span>Safe distance</span><span>The edge</span></span>
+      <input type="range" id="depth" min="0" max="1" step="0.001" value="0" aria-label="How close to the black hole"></label>
+    <p class="hint" id="where"></p>
+    <p id="milestone" aria-live="polite"></p>
+    <div class="row"><span>Stay for</span><div class="seg" role="group" aria-label="How long you stay">
+      <button data-stay="hour" aria-pressed="false">An hour</button><button data-stay="month" aria-pressed="false">A month</button><button data-stay="year" aria-pressed="true">A year</button></div>
+      <label class="age">Your age <input type="number" id="age" min="1" max="110" value="25" inputmode="numeric"></label></div>
+    <p class="picks"><button id="film" aria-pressed="false">Try the Interstellar hour</button> <button id="copy">Copy my trip</button></p>
+    <p class="hint">The time and the bent light are calculated from Einstein's equations. The hole is imaginary and doesn't spin, no real engine could hover there, and travel time isn't counted.</p>
+  </div>
+</div>
+
+<div class="page">
+<section id="how-much">
+  <h2>How much data would convince you?</h2>
+  <p>Take Einstein's prediction away from the clock readings and a tiny part is left over. If he were wrong, it would sit away from zero and stay there. Add more days and see what you'd conclude.</p>
+  <div class="seg big" role="group" aria-label="Amount of data">
+    <button data-span="3" aria-pressed="true">3 days</button>
+    <button data-span="30" aria-pressed="false">30 days</button>
+    <button data-span="year" aria-pressed="false">A year</button>
+  </div>
+  <div class="legend" id="days-legend"></div>
+  <div class="plot"><svg id="days-chart" role="img" aria-label="Leftover for each day"></svg><div class="tip" hidden></div></div>
+  <div class="verdict" aria-live="polite"><p class="lead" id="verdict"></p><p id="verdict-more"></p></div>
+  <details><summary>Show the numbers</summary><div class="scroll"><table id="days-table"></table></div></details>
+</section>
+
+<section class="clocks">
+  <div class="chart-head">
+    <h2 id="clock-title">The clocks swing by 766 nanoseconds</h2>
+    <div class="seg" role="group" aria-label="What to show">
+      <button data-view="swing" aria-pressed="true">Clock readings</button>
+      <button data-view="left" aria-pressed="false">Subtract Einstein</button>
+    </div>
+  </div>
+  <div class="legend" id="clock-legend"></div>
+  <div class="plot"><svg id="clock-chart" role="img" aria-label="Clock shift of E14 and E18 over one day"></svg><div class="tip" hidden></div></div>
+  <p class="note" id="clock-note" aria-live="polite"></p>
+</section>
+
+<section id="result">
+  <h2>Both clocks agree with Einstein to a few parts in 100,000</h2>
+  <p>Each line is one measurement of how far gravity's effect on the clocks differs from the prediction. Zero is an exact match.</p>
+  <div class="plot"><svg id="forest" role="img" aria-label="Four measurements of the deviation from general relativity, all consistent with zero or close to it"></svg></div>
+  <p><strong>The lines look alike, but they don't count the same things.</strong> The 2018 teams included the effects of temperature and magnetic fields, and checked the orbits with lasers. This study's lines only cover day-to-day scatter, so it doesn't match or beat theirs.</p>
+</section>
+
+<section id="history">
+  <h2>How people checked, from a tower to a millimetre</h2>
+  <ol class="history">
+    <li><b>1907</b><h3>Einstein realises gravity must slow clocks</h3><p>He has no way to test it. The effect on Earth is far too small for any clock of his day.</p></li>
+    <li><b>1960</b><h3>A tower at Harvard</h3><p>Pound and Rebka send gamma rays up and down 22.5 metres and see the change. It matches within 10%.</p></li>
+    <li><b>1971</b><h3>Clocks take commercial flights</h3><p>Hafele and Keating fly atomic clocks around the world on airliners. Flying west, they gain 273 nanoseconds.</p></li>
+    <li><b>1976</b><h3>A clock on a rocket</h3><p>Gravity Probe A climbs to 10,000 km. It matches within 0.007%, a record that stands for 42 years.</p></li>
+    <li><b>2014</b><h3>A lucky accident</h3><p>A rocket fault puts Galileo satellites E14 and E18 in oval orbits: wrong for everyday navigation, perfect for testing Einstein.</p></li>
+    <li><b>2018</b><h3>The accident pays off</h3><p>Two teams use those satellites to beat the 1976 record. They match within about 0.003%.</p></li>
+    <li><b>2022</b><h3>One millimetre</h3><p>A lab in Colorado sees time run differently across a cloud of atoms a single millimetre tall.</p></li>
+    <li><b>2026</b><h3>This project</h3><p>The Galileo test, repeated from free public data on an ordinary laptop, so anyone can check it.</p></li>
+  </ol>
+</section>
+
+<section class="two">
+  <div>
+    <h2>What's still unknown</h2>
+    <p>E18 carries an error of about 150 trillionths of a second that follows the Sun. E14 shares its orbit plane and barely has it.</p>
+    <p>Either sunlight nudges E18 in a way its published orbit misses, or the Sun is warming its clock. Laser ranging can tell the two apart, because it measures distance without using the clock. That's the next step.</p>
+  </div>
+  <div id="run">
+    <h2>Run it yourself</h2>
+    <p><a class="primary" href="https://colab.research.google.com/github/Vinay25112001/galileo-redshift/blob/main/try_it.ipynb">Open the notebook</a></p>
+    <p>It runs in your browser with a Google account. To run it on your computer, with Python 3.11 or later and Git:</p>
+<pre><code>pip install git+https://github.com/Vinay25112001/galileo-redshift
+galileo-redshift --days 3 --step 1</code></pre>
+    <p><a href="https://github.com/Vinay25112001/galileo-redshift/blob/main/docs/METHOD.md">Method, checks and known weaknesses</a></p>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <p>By <a href="https://vinayreddy.me">Vinay Kumar Reddy Sirigireddy</a>. Reproduces the 2018 tests by <a href="https://arxiv.org/abs/1812.03711">Delva et al.</a> and <a href="https://arxiv.org/abs/1812.09161">Herrmann et al.</a> It is not peer reviewed.</p>
+  <p>Sources for the places: <a href="https://arxiv.org/abs/2507.21388">Moon and Mars, NIST</a>; <a href="https://arxiv.org/abs/1809.01240">Sirius B, Joyce et al. 2018</a>. The rest are worked out from standard masses, sizes and orbits; the neutron star is a typical one, 1.4 Suns and 24 km across. <a href="https://arxiv.org/abs/1403.7377">History of the tests, Will 2014</a>; <a href="https://arxiv.org/abs/2109.12238">the millimetre test, Bothwell et al.</a></p>
+  <p>Orbits and clocks from ESA's Navigation Support Office. Earth image from NASA. Neither has endorsed this project. In the 3D view, Earth and the orbits are to scale; the satellites, clocks and Sun are not, and the clock wave and error ring are hugely stretched. The black hole is a calculation, not data; the colours of its gas are chosen for looks. Built with help from Claude Code, an AI coding assistant. Code under Apache 2.0.</p>
+</footer>
+<script src="data.js"></script>
+<script src="earth.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="story.js"></script>
+<script src="places.js"></script>
+<script src="machine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
