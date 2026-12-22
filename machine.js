@@ -219,6 +219,7 @@
     if (!still) tick(dt);
     if (!still || dirty || !still) drawScene(dt, !still);
   }
+  box.fly = (g) => { hands(); setStay("year"); go(g); };
   box.test = (g) => { hands(); setG(g); };
   setG(still ? 3 : G_MIN); setStay("year");
   requestAnimationFrame(frame);
