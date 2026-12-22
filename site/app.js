@@ -166,10 +166,3 @@ function drawAll() { drawClock(); drawDays(); drawForest(); }
 drawAll();
 let width = innerWidth;
 addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; drawAll(); } });
-
-/* the opening question. Standing 1.7 m tall for 80 years: g h / c^2 x 80 years = 468 ns */
-for (const b of document.querySelectorAll("[data-pick]")) b.onclick = () => {
-  const right = b.dataset.pick === "head";
-  for (const o of document.querySelectorAll("[data-pick]")) o.setAttribute("aria-pressed", String(o === b));
-  document.getElementById("ask").textContent = `${right ? "Yes, your head." : "It's your head."} It's farther from Earth. Stand up for 80 years and it ends up about 470 nanoseconds older than your feet.`;
-};

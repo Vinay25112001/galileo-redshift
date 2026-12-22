@@ -16,7 +16,7 @@
 <body>
 <header class="bar">
   <span>Galileo redshift</span>
-  <nav><a href="#places">Places</a><a href="#machine">Time machine</a><a href="#how-much">The puzzle</a><a href="#result">Result</a><a href="#run">Run it</a><a href="https://github.com/Vinay25112001/galileo-redshift">GitHub</a></nav>
+  <nav><a href="#why">Why</a><a href="#places">Places</a><a href="#machine">Time machine</a><a href="#how-much">Evidence</a><a href="#run">Run it</a><a href="https://github.com/Vinay25112001/galileo-redshift">GitHub</a></nav>
 </header>
 
 <main>
@@ -28,38 +28,61 @@
   <div class="steps">
     <section class="step"><div class="card">
       <h1>Time runs slower near Earth</h1>
-      <p>Einstein worked that out more than a century ago. Two satellites carrying very good clocks let you watch it happen.</p>
-      <div class="ask"><p id="ask" aria-live="polite">It's happening to you too. Which part of you ages faster?</p>
-        <p class="picks"><button data-pick="head">My head</button> <button data-pick="feet">My feet</button></p></div>
-      <p class="hint">Scroll to follow the satellites. Drag to look around.</p>
+      <p>Not just clocks. Everything: your heartbeat, your phone, how fast you age. Einstein worked it out over a century ago, and these two satellites let you watch it happen.</p>
+      <p class="start"><button id="play-tour" class="primary">Play the tour</button>
+        <span class="seg" role="group" aria-label="How much detail"><button data-level="simple">Simple</button><button data-level="full">Full detail</button></span></p>
+      <p class="hint">Two minutes, with sound. Or scroll at your own pace.</p>
     </div></section>
     <section class="step"><div class="card">
       <h2>They ended up in the wrong orbit</h2>
-      <p>In 2014 a rocket fault left two Galileo navigation satellites, E14 and E18, in oval orbits. Instead of keeping one height, they swoop down towards Earth and climb away again, about twice a day.</p>
+      <p>E14 and E18 belong to Galileo, Europe's version of GPS. In 2014 a rocket fault left them in oval orbits. Instead of keeping one height, they swoop towards Earth and climb away again, about twice a day.</p>
+      <p class="more">Each lap takes 12.9 hours, between about 17,000 and 26,000 km up. A normal Galileo satellite stays near 23,200 km.</p>
     </div></section>
     <section class="step"><div class="card">
       <h2>Down low the clock slows. Up high it speeds up.</h2>
-      <p>Near Earth, gravity is stronger and the satellite flies faster. Both slow its clock.</p>
+      <p>Two things slow a clock: strong gravity and fast motion. Near Earth, the satellite gets more of both.</p>
+      <p class="more">The clock's rate changes by −(U + v²/2)/c², where U is the strength of gravity's pull (GM/r, plus a correction for Earth's bulge) and v is speed.</p>
       <div class="ride"><div class="scale"><i id="ride-mark"></i></div><div class="ends"><span>Slower</span><span>Faster</span></div><p id="ride"></p></div>
       <p class="hint">The clock hands exaggerate it. A nanosecond is a billionth of a second.</p>
     </div></section>
     <section class="step"><div class="card">
       <h2>The real clock does what Einstein said</h2>
       <p>The white line is his prediction of how far the clock gets ahead or behind. The blue beads are real readings, from the European Space Agency's data.</p>
-      <p>They sit on the line. Over a year, both satellites match him to a few parts in 100,000.</p>
+      <p>They sit on the line. Over a year, both match him to a few parts in 100,000. That's like measuring a football pitch and being a few millimetres out.</p>
+      <p class="more">Difference from Einstein: (−1.6 ± 2.9) × 10⁻⁵ for E14 and (3.8 ± 4.0) × 10⁻⁵ for E18, from 36 days. The ± covers day-to-day scatter only.</p>
     </div></section>
     <section class="step"><div class="card">
       <h2>One clock hides a tiny error that follows the Sun</h2>
       <p>The orange ring is E18's leftover error, stretched enormously so you can see it. Its bulge stays on the side away from the Sun, all the way through the year.</p>
       <p class="date" id="year-date"></p>
+      <p class="more">It's about 150 trillionths of a second, the time light takes to cross 4.5 cm. E14's is about 9.</p>
       <p class="hint">A flaw in Einstein's theory wouldn't care where the Sun is.</p>
     </div></section>
     <section class="step"><div class="card">
       <h2>Einstein holds up. E18 is still a puzzle.</h2>
       <p>Is sunlight nudging the satellite, or warming its clock? That's the next thing to find out.</p>
-      <p class="go"><a class="primary" href="#places">See where time runs differently</a> <a href="#how-much">See the evidence</a></p>
+      <p class="go"><a class="primary" href="#why">Why does this happen?</a> <a href="#how-much">See the evidence</a></p>
     </div></section>
   </div>
+</div>
+
+<div id="why">
+  <h2>Why would time slow down?</h2>
+  <div class="toys">
+    <div class="toy"><h3>Because of speed</h3>
+      <p>Imagine a clock that ticks each time a flash of light hits a mirror. Light always goes at the same speed. In a moving clock it has to travel a longer, slanted path, so each tick takes longer.</p>
+      <svg id="light-clock" viewBox="0 0 480 226" role="img" aria-label="Two light clocks. The moving one ticks more slowly because its light travels farther."></svg>
+      <label>How fast it flies <input type="range" id="beta" min="0" max="90" step="5" value="60"></label>
+      <p class="say" id="beta-say" aria-live="polite"></p>
+      <p class="more">This is time dilation: the moving clock runs at √(1 − v²/c²). A Galileo satellite does about 3.7 km a second, which costs its clock about 7 millionths of a second a day.</p></div>
+    <div class="toy" id="toy-gravity"><h3>Because of gravity</h3>
+      <p>The low clock sends up a flash with every tick. Up high, the flashes arrive less often than the clock there ticks. None get lost on the way, so the low clock really is running slower.</p>
+      <svg id="tower" viewBox="0 0 480 226" role="img" aria-label="A clock at the bottom of a tower sends flashes to a clock at the top, which ticks faster."></svg>
+      <label>How strong gravity is <input type="range" id="grav" min="0" max="60" step="5" value="35"></label>
+      <p class="say" id="grav-say" aria-live="polite"></p>
+      <p class="more">The flashes also redden as they climb. That's gravitational redshift, which gives this project its name. On a real 22.5-metre tower the difference is about 2 parts in a thousand million million.</p></div>
+  </div>
+  <p class="hint">Both toys are hugely exaggerated. On Earth the differences are far too small to feel.</p>
 </div>
 
 <div id="places">
@@ -157,6 +180,16 @@
   </ol>
 </section>
 
+<section id="quiz">
+  <h2>Did it click?</h2>
+  <div class="quiz">
+  <div class="q" data-why="Your head is farther from Earth. Stand up for 80 years and it ends up about 470 nanoseconds older than your feet."><h3>Which part of you ages faster?</h3><p class="picks"><button data-right>My head</button> <button>My feet</button></p><p class="a" aria-live="polite"></p></div>
+  <div class="q" data-why="The station's speed slows time more than its height speeds it up. They come back about 4 thousandths of a second younger than if they'd stayed."><h3>An astronaut spends six months on the Space Station. Back home, they are…</h3><p class="picks"><button>Slightly older</button> <button data-right>Slightly younger</button></p><p class="a" aria-live="polite"></p></div>
+  <div class="q" data-why="Slow time only lets you skip forwards. Everyone else gets older faster than you, and nothing here undoes it."><h3>Could a black hole take you back to last week?</h3><p class="picks"><button>Yes</button> <button data-right>No</button></p><p class="a" aria-live="polite"></p></div>
+  </div>
+  <p class="lead" id="score" aria-live="polite"></p>
+</section>
+
 <section class="two">
   <div>
     <h2>What's still unknown</h2>
@@ -175,6 +208,11 @@ galileo-redshift --days 3 --step 1</code></pre>
 </div>
 </main>
 
+<div id="tour" role="region" aria-label="Guided tour" hidden>
+  <p id="tour-text" aria-live="polite"></p>
+  <div class="ctl"><span id="tour-dots" aria-hidden="true"></span><button id="tour-back">Back</button><button id="tour-next">Next</button><button id="tour-sound">Mute</button><button id="tour-stop">Stop</button></div>
+</div>
+
 <footer>
   <p>By <a href="https://vinayreddy.me">Vinay Kumar Reddy Sirigireddy</a>. Reproduces the 2018 tests by <a href="https://arxiv.org/abs/1812.03711">Delva et al.</a> and <a href="https://arxiv.org/abs/1812.09161">Herrmann et al.</a> It is not peer reviewed.</p>
   <p>Sources for the places: <a href="https://arxiv.org/abs/2507.21388">Moon and Mars, NIST</a>; <a href="https://arxiv.org/abs/1809.01240">Sirius B, Joyce et al. 2018</a>. The rest are worked out from standard masses, sizes and orbits; the neutron star is a typical one, 1.4 Suns and 24 km across. <a href="https://arxiv.org/abs/1403.7377">History of the tests, Will 2014</a>; <a href="https://arxiv.org/abs/2109.12238">the millimetre test, Bothwell et al.</a></p>
@@ -184,8 +222,10 @@ galileo-redshift --days 3 --step 1</code></pre>
 <script src="earth.js"></script>
 <script src="vendor/three.min.js"></script>
 <script src="story.js"></script>
+<script src="why.js"></script>
 <script src="places.js"></script>
 <script src="machine.js"></script>
+<script src="tour.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
